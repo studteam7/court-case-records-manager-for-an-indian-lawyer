@@ -1,0 +1,35 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T18:05:50.689Z",
+  "summary": "Backend adds a new query export method returning the caller-scoped court cases and hearing events with an authorization trap on unauthorized callers. Frontend adds a React Query mutation hook to call the export method and a utility to download the payload as JSON. DashboardPage adds an export handler that fetches, downloads, and shows success/error toasts, but the diff excerpt is truncated before the UI render, so the presence of an Export button and explicit loading UI cannot be confirmed from the provided evidence.",
+  "missing_requirements": [
+    {
+      "id": "REQ-9",
+      "requirement": "The Dashboard page provides an \"Export\" action (button or menu action) visible to signed-in users.",
+      "reason": "DashboardPage.tsx is truncated before the JSX that would show the Export action; the provided excerpt does not include an Export button/menu item.",
+      "evidence": [
+        "frontend/src/pages/DashboardPage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "The UI shows an in-progress/loading state while export is being generated/fetched.",
+      "reason": "The excerpt shows handleExport calling exportData.mutateAsync(), but no visible evidence of using exportData.isPending/isLoading to disable the button or show a spinner/loading indicator; the render section is truncated.",
+      "evidence": [
+        "frontend/src/pages/DashboardPage.tsx (truncated)",
+        "frontend/src/hooks/useExport.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.63,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useExport.ts",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/utils/exportDownload.ts",
+    "project_state.json"
+  ]
+}

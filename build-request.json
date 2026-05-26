@@ -1,0 +1,60 @@
+{
+  "kind": "build_request",
+  "title": "Add export feature for court case data",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Add a backend API that exports the signed-in caller’s court case data (including associated hearing events) in a single response, ensuring the export is scoped to the caller’s Principal (per-user data boundary).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "yes add the feature"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new query method is available on the Motoko canister that returns an export payload for the caller only (no other users’ cases/hearings are included).",
+        "The export payload includes all cases for the caller and the hearing events associated with each case.",
+        "Calling the export method without a signed-in user permission results in an unauthorized error consistent with existing access-control behavior.",
+        "No state migration is required (no stable state/schema changes needed)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a frontend export action that lets the signed-in user download their court case data export as a local file.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "yes add the feature"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Dashboard page provides an \"Export\" action (button or menu action) visible to signed-in users.",
+        "Triggering export downloads a file to the user’s device (e.g., JSON) containing the exported data from the backend export API.",
+        "The UI shows an in-progress/loading state while export is being generated/fetched.",
+        "On success, a user-facing toast confirms the export completed; on failure, a user-facing toast shows an error message.",
+        "Export does not require navigating away from the current page and does not break existing search/filter interactions."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single-actor Motoko canister (all logic in backend/main.mo).",
+    "Do not edit files under frontend/src/components/ui or any other frontend immutable paths listed in SYSTEM_CONTEXT.",
+    "Use English for any user-facing UI text related to export."
+  ],
+  "nonGoals": [
+    "Adding third-party storage integrations (Google Drive/Dropbox) for exported files.",
+    "Emailing exported files or sending them via messaging services.",
+    "Implementing real-time export progress updates beyond basic loading states."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

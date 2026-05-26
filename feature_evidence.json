@@ -1,0 +1,26 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-frontend-export-action-that-lets-the-signed-in-user-download-their-court-case-data-export-as-a-local-file",
+      "featureTitle": "Add a frontend export action that lets the signed-in user download their court case data export as a local file.",
+      "files": [
+        "frontend/src/hooks/useExport.ts",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/utils/exportDownload.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend export download for court case data",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Add a Dashboard export action that fetches the signed-in user’s export payload and downloads it locally with loading + toast feedback.",
+      "acceptanceCriteria": [
+        "The Dashboard page provides an \"Export\" action (button or menu action) visible to signed-in users.",
+        "Triggering export downloads a file to the user’s device (e.g., JSON) containing the exported data from the backend export API.",
+        "The UI shows an in-progress/loading state while export is being generated/fetched.",
+        "On success, a user-facing toast confirms the export completed; on failure, a user-facing toast shows an error message.",
+        "Export does not require navigating away from the current page and does not break existing search/filter interactions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useExport.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls the backend actor’s export_() capability and returns the ExportResponse for the current (signed-in) identity. Ensure the hook follows the same actor dependency pattern as existing hooks (e.g., useCases) and surfaces loading/error state for UI binding. Use the selected \"authorization\" component’s frontend authentication/identity approach via the existing useActor/useInternetIdentity setup. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/exportDownload.ts",
+          "operation": "create",
+          "description": "Add a small utility to serialize the ExportResponse safely (including bigint Time values) and trigger a browser download as a .json file (Blob + object URL + temporary anchor). Include a deterministic filename (e.g., court-cases-export-<date>.json) and keep it callable from the Dashboard without navigation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add an \"Export\" button on the Dashboard page (near existing primary actions) that triggers the export mutation, shows an in-progress/loading state (disable button and update label), and uses existing toast handling (sonner) to show success/failure messages in English. On success, call the download utility with the fetched export payload; on failure, show an error toast (including unauthorized messaging when applicable). Ensure existing search/filter state remains untouched and no route navigation occurs. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

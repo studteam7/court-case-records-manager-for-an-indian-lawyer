@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "App to manage court case records for a lawyer in India.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-a-per-user-data-boundary-so-that-each-signed-in-principal-can-only-create-read-update-and-delete-their-own-court-case-records",
+      "title": "Implement Internet Identity sign-in and a per-user data boundary so that each signed-in Principal can only create, read, update, and delete their own court case records.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-responsive-frontend-ui-for-managing-court-case-records-a-dashboard-case-list-view-with-search-and-filters-at-least-by-status-and-court-a-case-creation-edit-form-and-a-case-detail-page-showing-case-metadata-notes-and-associated-hearings-events",
+      "title": "Build a responsive frontend UI for managing court case records: a dashboard/case list view with search and filters (at least by status and court), a case creation/edit form, and a case detail page showing case metadata, notes, and associated hearings/events.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-ux-safeguards-and-quality-of-life-features-confirm-before-deleting-a-case-hearing-show-loading-empty-error-states-for-all-main-screens-and-show-success-error-toasts-for-mutations-create-update-delete",
+      "title": "Add basic UX safeguards and quality-of-life features: confirm before deleting a case/hearing, show loading/empty/error states for all main screens, and show success/error toasts for mutations (create/update/delete).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-suitable-for-a-professional-legal-records-app-avoid-blue-purple-choose-a-restrained-palette-typography-and-layout-system-and-enforce-consistent-spacing-form-styling-and-table-list-styling-across-screens",
+      "title": "Apply a coherent visual theme suitable for a professional legal records app (avoid blue/purple): choose a restrained palette, typography, and layout system, and enforce consistent spacing, form styling, and table/list styling across screens.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-assets-to-the-frontend-and-use-them-in-the-ui-e-g-app-header-login-screen-stored-under-frontend-public-assets-generated",
+      "title": "Add generated static brand assets to the frontend and use them in the UI (e.g., app header/login screen), stored under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-frontend-export-action-that-lets-the-signed-in-user-download-their-court-case-data-export-as-a-local-file",
+      "title": "Add a frontend export action that lets the signed-in user download their court case data export as a local file.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build an app to handle/manage court case records for a lawyer in India.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create backend data models and CRUD APIs for court case records appropriate for India-focused legal practice, including at minimum: case title, client name, opposing party, court name, case number, optional CNR number, case type/category, filing date, status/stage, next hearing date, and free-form notes.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add backend support for hearing/event entries linked to a case (e.g., hearing date, purpose, outcome/notes, and next date if set) and CRUD APIs to manage them.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add an export feature to export case data (e.g., download/export court case records for sharing or backup).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add a backend API that exports the signed-in caller’s court case data (including associated hearing events) in a single response, ensuring the export is scoped to the caller’s Principal (per-user data boundary).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Court case records manager for an Indian lawyer",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

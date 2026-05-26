@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component with routing, authentication gating, profile setup modal, and theme provider integration using TanStack Router.",
+  "frontend/src/components/auth/LoginView.tsx": "Login page component with Internet Identity authentication, displaying logo and legal pattern background.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup, collecting name, email, and phone with proper validation.",
+  "frontend/src/components/layout/AppLayout.tsx": "Shared layout component with header navigation, user dropdown menu, logout functionality, and footer with attribution.",
+  "frontend/src/pages/DashboardPage.tsx": "Main dashboard displaying all cases with search, status/court filters, card grid layout, delete confirmation, and export functionality with loading states and toast feedback.",
+  "frontend/src/pages/CaseDetailPage.tsx": "Case detail view showing all case information, metadata cards, notes section, and integrated hearings list with CRUD actions.",
+  "frontend/src/pages/CaseFormPage.tsx": "Case creation and editing form with all required and optional fields, validation, and proper date handling.",
+  "frontend/src/components/hearings/HearingsList.tsx": "List component displaying hearings for a case with edit/delete actions, sorted by date, and empty state.",
+  "frontend/src/components/hearings/HearingFormDialog.tsx": "Dialog form for adding and editing hearing events with date, purpose, outcome, and next date fields.",
+  "frontend/src/components/feedback/ConfirmDialog.tsx": "Reusable confirmation dialog component for destructive actions using AlertDialog from shadcn/ui.",
+  "frontend/src/hooks/useUserProfile.ts": "React Query hooks for fetching and saving user profile with proper actor dependency handling.",
+  "frontend/src/hooks/useCases.ts": "React Query hooks for all case CRUD operations with proper cache invalidation.",
+  "frontend/src/hooks/useHearings.ts": "React Query hooks for hearing event CRUD operations with proper cache invalidation and case relationship.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using warm neutrals, charcoal primary, and muted sage green accents for professional legal theme.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color tokens, typography, spacing, shadows, and Inter font family.",
+  "frontend/src/hooks/useExport.ts": "React Query mutation hook that calls the backend export_ method to fetch all court cases and hearing events for the authenticated user.",
+  "frontend/src/utils/exportDownload.ts": "Utility function that serializes ExportResponse to JSON (handling bigint values) and triggers a browser download with a date-stamped filename."
+}
